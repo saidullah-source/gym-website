@@ -1,0 +1,225 @@
+<!DOCTYPE html><html>
+<head><title>PowerFit Gym</title><style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+text-align:center;
+}
+
+/* LANDING */
+
+#home{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#111,#222);
+}
+
+#home h1{
+font-size:70px;
+color:#ff0000;
+text-shadow:0 0 20px red;
+}
+
+.enter-btn{
+font-size:30px;
+padding:15px 60px;
+border:none;
+background:#ff0000;
+color:white;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 0 20px red;
+}
+
+.enter-btn:hover{
+background:#00ffd5;
+color:black;
+box-shadow:0 0 20px cyan;
+}
+
+/* MAIN */
+
+#main{
+display:none;
+}
+
+/* NAV */
+
+nav{
+background:black;
+padding:15px;
+}
+
+nav button{
+margin:5px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#ff0000;
+color:white;
+cursor:pointer;
+box-shadow:0 0 10px red;
+}
+
+nav button:hover{
+background:#00ffd5;
+color:black;
+box-shadow:0 0 10px cyan;
+}
+
+/* SECTIONS */
+
+section{
+display:none;
+padding:60px;
+opacity:0;
+transform:scale(0.95);
+transition:0.4s;
+}
+
+.active{
+display:block;
+opacity:1;
+transform:scale(1);
+}
+
+/* PAGE BOUNCE */
+
+.bounce{
+animation:bouncePage 0.4s;
+}
+
+@keyframes bouncePage{
+
+0%{transform:translateX(0)}
+
+25%{transform:translateX(-30px)}
+
+50%{transform:translateX(30px)}
+
+75%{transform:translateX(-15px)}
+
+100%{transform:translateX(0)}
+
+}
+
+/* GRID */
+
+.grid{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* CARDS */
+
+.card{
+background:#1e1e1e;
+padding:20px;
+border-radius:10px;
+width:220px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px red;
+}
+
+/* TRAINERS */
+
+.trainer img{
+width:100%;
+border-radius:10px;
+}
+
+/* GALLERY */
+
+.gallery img{
+width:250px;
+border-radius:10px;
+}
+
+/* PRICE */
+
+.price{
+background:#1e1e1e;
+padding:25px;
+border-radius:10px;
+width:220px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+}
+
+</style><script>
+
+function enterSite(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("main").style.display="block";
+
+show('programs');
+
+}
+
+function show(id){
+
+let main=document.getElementById("main");
+
+main.classList.add("bounce");
+
+setTimeout(function(){
+
+let sections=document.querySelectorAll("section");
+
+sections.forEach(sec=>{
+sec.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+main.classList.remove("bounce");
+
+},400);
+
+}
+
+</script></head><body><!-- LANDING --><div id="home"><h1>POWERFIT GYM</h1><p>Train Hard • Stay Strong</p><button class="enter-btn" onclick="enterSite()">ENTER GYM</button>
+
+</div><!-- MAIN --><div id="main"><nav><button onclick="show('programs')">Programs</button>
+<button onclick="show('trainers')">Trainers</button>
+<button onclick="show('transform')">Transformations</button>
+<button onclick="show('plans')">Membership</button>
+<button onclick="show('gallery')">Gallery</button>
+<button onclick="show('contact')">Contact</button>
+
+</nav><!-- PROGRAMS --><section id="programs"><h2>Our Programs</h2><div class="grid"><div class="card">
+<h3>Weight Training</h3>
+<p>Build muscle and strength</p>
+</div><div class="card">
+<h3>Fat Loss</h3>
+<p>Special fat burning workouts</p>
+</div><div class="card">
+<h3>Cardio Fitness</h3>
+<p>Improve stamina</p>
+</div><div class="card">
+<h3>Personal Training</h3>
+<p>1 to 1 expert coaching</p>
+</div></div></section><!-- TRAINERS --><section id="trainers"><h2>Expert Trainers</h2><div class="grid"><div class="card trainer"><img src="https://randomuser.me/api/portraits/men/21.jpg"><h3>Rohit Singh</h3><p>Strength Coach</p></div><div class="card trainer"><img src="https://randomuser.me/api/portraits/men/45.jpg"><h3>Arjun Mehta</h3><p>Fitness Trainer</p></div><div class="card trainer"><img src="https://randomuser.me/api/portraits/women/65.jpg"><h3>Priya Sharma</h3><p>Yoga Trainer</p></div></div></section><!-- TRANSFORM --><section id="transform"><h2>Member Transformations</h2><div class="grid"><div class="card"><h3>Rahul</h3><p>95kg → 75kg</p><p>3 Months Transformation</p></div><div class="card"><h3>Vikram</h3><p>90kg → 72kg</p><p>4 Months Transformation</p></div></div></section><!-- PRICING --><section id="plans"><h2>Membership Plans</h2><div class="grid"><div class="price"><h3>Basic</h3><p>₹999 / month</p></div><div class="price"><h3>Premium</h3><p>₹1999 / month</p></div><div class="price"><h3>Personal Trainer</h3><p>₹3999 / month</p></div></div></section><!-- GALLERY --><section id="gallery"><h2>Gym Gallery</h2><div class="grid gallery"><img src="https://picsum.photos/300?1">
+<img src="https://picsum.photos/300?2">
+<img src="https://picsum.photos/300?3"></div></section><!-- CONTACT --><section id="contact"><h2>Contact Us</h2><p>📞 Phone: +91 8002432270</p><p>📍 Location: Bhagalpur</p><p>📧 Email: gymdemo@gmail.com</p></section></div><a href="https://wa.me/918002432270"><img class="whatsapp" src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a></body>
+</html>
